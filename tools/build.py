@@ -344,8 +344,8 @@ def doc(p, title, body, desc=None, current=None):
 def home(lang):
     p = Page(lang, "")
     t = p.t
-    vids = "".join([video_tile(p, "reel", big=True), video_tile(p, "optica"), video_tile(p, "gestao"),
-                    video_tile(p, "execucao"), video_tile(p, "fazedores"), video_tile(p, "etia")])
+    vids = "".join([video_tile(p, "optica", big=True), video_tile(p, "gestao"), video_tile(p, "execucao"),
+                    video_tile(p, "fazedores"), video_tile(p, "etia"), video_tile(p, "videoaulas")])
     design = "".join(
         f'<a class="tile" href="{p.link("design-grafico/" + d["slug"] + "/")}">'
         f'{img(p, (d.get("file") or d["slug"]) + "-01-sm.jpg", "", pos=d["pos"])}'
@@ -356,16 +356,16 @@ def home(lang):
         for y, o, r, n in rows)
     tools = "".join(f'<div class="tool"><span style="background:{bg};color:{fg};border-color:{fg}">{s}</span>{e(n)}</div>' for n, s, bg, fg in TOOLS)
     body = f'''
-<section class="hero">
-  <div class="txt">
-    <h1>Victor H.<br>Ferreira</h1>
+<section class="hero-reel">
+  <video data-loop muted loop playsinline autoplay preload="auto" poster="{p.a("img/reel-poster.jpg")}" aria-hidden="true"><source src="{p.a("video/reel.mp4")}" type="video/mp4"></video>
+  <div class="wrap txt">
+    <h1>Victor H. Ferreira</h1>
     <p class="role">{e(t["role"])}</p>
     <p class="cred"><b>{t["forbesChip"]}</b>{e(t["weeklyEditor"])}</p>
     <p class="lead">{e(t["lead"])}</p>
     <div class="ctas"><a class="btn solid" href="#videos">{e(t["viewVideos"])}</a><a class="btn" href="#contato">{e(t["talk"])}</a></div>
     <p class="avail">{e(t["avail"])}</p>
   </div>
-  <div class="ph">{img(p, "camera.jpg", "Câmera Sony FX30 em mãos, com uma timeline de edição ao fundo" if lang == "pt" else "Sony FX30 camera in hand, with an editing timeline in the background", cls="mono", lazy=False)}</div>
 </section>
 <div class="clients"><div class="wrap"><em>{e(t["videosFor"])}</em><span>Forbes Brasil</span><span>MeetHub</span><span>Óptica Personnalité</span></div></div>
 {forbes(p)}
