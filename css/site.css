@@ -78,6 +78,7 @@ h1, h2, h3 { text-wrap: balance; margin: 0; }
 /* seções */
 .sec { padding-block: clamp(64px, 9vw, 120px); }
 .sec + .sec { padding-top: 0; }
+.forbes.sec, .forbes + .sec { padding-top: clamp(64px, 9vw, 120px); }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; margin-bottom: 28px; }
 .head h2 { font: 700 clamp(26px, 3vw, 40px)/1.1 var(--display); }
 .head p { margin: 8px 0 0; color: var(--mute); }

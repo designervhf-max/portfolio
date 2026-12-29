@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PREVIEW = "--preview" in sys.argv
 OUT = os.path.join(ROOT, "site") if PREVIEW else ROOT
 GENERATED = ["index.html", "404.html", ".nojekyll", "en", "edicao", "motion-design", "design-grafico"]
-SITE_URL = ""  # preencher com o endereço final, ex.: https://victorhferreira.com.br
+SITE_URL = "https://designervhf-max.github.io/portfolio"  # preencher com o endereço final, ex.: https://victorhferreira.com.br
 
 INSTAGRAM = "https://instagram.com/victtorstudio_"
 FORBES_IG = "https://www.instagram.com/forbesbr/"
