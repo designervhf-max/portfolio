@@ -17,7 +17,7 @@ SITE_URL = "https://designervhf-max.github.io/portfolio"  # preencher com o ende
 
 INSTAGRAM = "https://instagram.com/victtorstudio_"
 FORBES_IG = "https://www.instagram.com/forbesbr/"
-FORBES_POSTS = ["DaTghe8FE1I", "DaliB6HDxX-", "Da5i8yCAAXv"]
+FORBES_POSTS = ["DgyVOYusiaH", "Da5i8yCAAXv", "DaliB6HDxX-"]  # mais recente primeiro
 EMAIL = {"pt": "mailto:designervhf@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio",
          "en": "mailto:designervhf@gmail.com?subject=Portfolio%20inquiry"}
 WHATSAPP = {"pt": "https://wa.me/5531983368925?text=Ol%C3%A1%20Victor%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.",
