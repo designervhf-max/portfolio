@@ -335,6 +335,7 @@ def doc(p, title, body, desc=None, current=None):
 {footer(p)}
 {dialogs(p)}
 <script src="{p.r}js/site.js" defer></script>
+<script data-goatcounter="https://victtorstudio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 '''
