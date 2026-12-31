@@ -157,7 +157,6 @@ V = {
 D = [
  {"slug": "agro", "name": "Agro", "pos": "70% 40%", "personal": False, "n": 1,
   "video": "agro-antes-depois.mp4",
-  "badge": {"pt": "100% manual, sem I.A.", "en": "100% manual, no A.I."},
   "pt": ("Manipulação de imagem feita à mão, sem I.A.", "Composição e tratamento de imagem feitos 100% à mão no Photoshop, sem nenhuma ferramenta de inteligência artificial: recorte, união de fotos, luz, cor e atmosfera de pôr do sol no campo. No vídeo, o antes e depois da edição."),
   "en": ("Hand-made image manipulation, no A.I.", "Compositing and retouching done 100% by hand in Photoshop, with no artificial intelligence tools: masking, merging photos, light, color and a sunset atmosphere over the field. The video shows the before and after of the edit."),
   "alts": {"pt": ["Agricultor sorridente de chapéu de palha e camisa xadrez, diante de uma lavoura com tratores pulverizando ao pôr do sol"],
