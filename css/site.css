@@ -214,11 +214,13 @@ h1, h2, h3 { text-wrap: balance; margin: 0; }
 .cards .card:first-child { grid-column: 1 / -1; }
 .cards .card:first-child .tile { aspect-ratio: 16 / 7; }
 .chips .gold { border-color: var(--gold); color: var(--gold); }
-.ba { margin: 0 0 28px; }
+.ba { margin: 0; }
 .ba .player { aspect-ratio: 1920 / 1174; }
 .ba figcaption { color: var(--mute); font-size: 14px; margin-top: 10px; }
 .gallery.one { grid-template-columns: minmax(0, 1fr); }
-.gallery.one button { aspect-ratio: auto; }
+.gallery.one { margin-bottom: 28px; }
+.gallery.one button { aspect-ratio: auto; cursor: zoom-in; }
+.gallery.one img { height: auto; object-fit: contain; }
 @media (max-width: 760px) { .cards .card:first-child .tile { aspect-ratio: 4 / 3; } }
 
 /* janelas (vídeo e imagem) */

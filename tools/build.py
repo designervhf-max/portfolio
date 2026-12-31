@@ -452,8 +452,9 @@ def company(lang, d):
             + (f'<div class="chips"><span>{e(t["personal"])}</span></div>' if d["personal"] else "")
             + (f'<div class="chips"><span class="gold">{e(d["badge"][lang])}</span></div>' if d.get("badge") else "")
             + '</div></section><section class="sec" style="padding-top:0"><div class="wrap">'
+            + f'<div class="gallery{" one" if len(d["alts"][lang]) == 1 else ""} rv">{gal}</div>'
             + (f'<figure class="ba rv"><div class="player"><video data-loop muted loop playsinline controls preload="metadata" poster="{p.a("img/" + f + "-01.jpg")}" aria-label="{e(t["beforeAfter"])}"><source src="{p.a("video/" + d["video"])}" type="video/mp4"></video></div><figcaption>{e(t["beforeAfter"])}</figcaption></figure>' if d.get("video") else "")
-            + f'<div class="gallery{" one" if len(d["alts"][lang]) == 1 else ""} rv">{gal}</div></div></section>'
+            + '</div></section>'
             f'{contact(p)}{areas(p, "design")}')
     return p, doc(p, f'{d["name"]} · Design Gráfico · Victor H. Ferreira', body, desc=d[lang][0], current="design")
 
