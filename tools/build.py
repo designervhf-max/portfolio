@@ -47,7 +47,7 @@ T = {
   "reelTitle": "Reel 2026", "reelCap": "Trechos de edição e motion",
   "new": "Novo",
   "designAlso": "Também faço design gráfico", "seeDesign": "Ver design",
-  "personal": "Projeto pessoal",
+  "personal": "Projeto pessoal", "beforeAfter": "Antes e depois da edição",
   "aboutTitle": "Sobre mim",
   "aboutAlt": "Victor filmando à beira do gramado de um estádio, com fones e câmera Sony no tripé",
   "about": "Comecei na área financeira e, em 2022, migrei para a criação, retomando algo que me acompanha desde criança. Hoje filmo, edito e animo vídeos, e também faço design gráfico. A bagagem do financeiro ficou: entendo o negócio do cliente antes de pensar na estética. O objetivo de cada vídeo é simples: comunicar com clareza e fazer quem assiste sentir alguma coisa.",
@@ -94,7 +94,7 @@ T = {
   "reelTitle": "Reel 2026", "reelCap": "Editing and motion highlights",
   "new": "New",
   "designAlso": "I also do graphic design", "seeDesign": "See design",
-  "personal": "Personal project",
+  "personal": "Personal project", "beforeAfter": "Before and after the edit",
   "aboutTitle": "About me",
   "aboutAlt": "Victor filming at the edge of a stadium pitch, wearing headphones, with a Sony camera on a tripod",
   "about": "I started my career in finance and, in 2022, moved into creative work, returning to something that has been with me since childhood. Today I shoot, edit and animate videos, and I also do graphic design. My finance background stayed with me: I understand the client's business before thinking about aesthetics. The goal of every video is simple: to communicate clearly and make whoever is watching feel something.",
@@ -155,6 +155,13 @@ V = {
 
 # ---------------------------------------------------------------- design
 D = [
+ {"slug": "agro", "name": "Agro", "pos": "70% 40%", "personal": False, "n": 1,
+  "video": "agro-antes-depois.mp4",
+  "badge": {"pt": "100% manual, sem I.A.", "en": "100% manual, no A.I."},
+  "pt": ("Manipulação de imagem feita à mão, sem I.A.", "Composição e tratamento de imagem feitos 100% à mão no Photoshop, sem nenhuma ferramenta de inteligência artificial: recorte, união de fotos, luz, cor e atmosfera de pôr do sol no campo. No vídeo, o antes e depois da edição."),
+  "en": ("Hand-made image manipulation, no A.I.", "Compositing and retouching done 100% by hand in Photoshop, with no artificial intelligence tools: masking, merging photos, light, color and a sunset atmosphere over the field. The video shows the before and after of the edit."),
+  "alts": {"pt": ["Agricultor sorridente de chapéu de palha e camisa xadrez, diante de uma lavoura com tratores pulverizando ao pôr do sol"],
+           "en": ["Smiling farmer in a straw hat and plaid shirt, in front of a crop field with tractors spraying at sunset"]}},
  {"slug": "teologaria", "name": "Teologaria", "pos": "50% 22%", "personal": False, "n": 6,
   "pt": ("Pôsteres que unem pintura clássica e tipografia.", "Série de pôsteres que coloca pinturas clássicas em diálogo com a tipografia. Sépia, preto e um fundo de filme arranhado dão unidade ao conjunto, enquanto cada peça parte de uma pergunta ou frase própria."),
   "en": ("Posters that bring together classical painting and typography.", "A series of posters that puts classical paintings in dialogue with typography. Sepia, black and a scratched-film background unify the set, while each piece starts from its own question or phrase."),
@@ -351,7 +358,8 @@ def home(lang):
         f'<a class="tile" href="{p.link("design-grafico/" + d["slug"] + "/")}">'
         f'{img(p, (d.get("file") or d["slug"]) + "-01-sm.jpg", "", pos=d["pos"])}'
         + (f'<span class="tag">{e(t["personal"])}</span>' if d["personal"] else "")
-        + f'<span class="cap">{e(d["name"])}</span></a>' for d in D)
+        + (f'<span class="tag new">{e(d["badge"][lang])}</span>' if d.get("badge") else "")
+        + f'<span class="cap">{e(d["name"])}</span></a>' for d in D[:4])
     li = lambda rows: "".join(
         f'<li><span class="yr">{e(y)}</span><span><strong>{e(o)}</strong> · {e(r)}{"<small>" + e(n) + "</small>" if n else ""}</span></li>'
         for y, o, r, n in rows)
@@ -426,7 +434,8 @@ def design_inner(p):
         f'<a class="card rv" href="{p.link("design-grafico/" + d["slug"] + "/")}"><div class="tile">'
         f'{img(p, (d.get("file") or d["slug"]) + "-01-sm.jpg", "", pos=d["pos"])}</div>'
         f'<h2>{e(d["name"])}</h2><p>{e(d[p.lang][0])}</p>'
-        + (f'<p class="tagline">{e(t["personal"])}</p>' if d["personal"] else "") + '</a>' for d in D)
+        + (f'<p class="tagline">{e(t["personal"])}</p>' if d["personal"] else "")
+        + (f'<p class="tagline">{e(d["badge"][p.lang])}</p>' if d.get("badge") else "") + '</a>' for d in D)
     return f'<section class="sec" style="padding-top:0"><div class="wrap"><div class="cards">{cards}</div></div></section>'
 
 
@@ -440,8 +449,11 @@ def company(lang, d):
     body = (f'<section class="page-head"><div class="wrap">'
             f'<a class="back" href="{p.link(PAGES["design"])}">{ICON["left"]}{e(t["backDesign"])}</a>'
             f'<h1>{e(d["name"])}</h1><p>{e(d[lang][1])}</p>'
-            + (f'<div class="chips"><span>{e(t["personal"])}</span></div>' if d["personal"] else "") +
-            f'</div></section><section class="sec" style="padding-top:0"><div class="wrap"><div class="gallery rv">{gal}</div></div></section>'
+            + (f'<div class="chips"><span>{e(t["personal"])}</span></div>' if d["personal"] else "")
+            + (f'<div class="chips"><span class="gold">{e(d["badge"][lang])}</span></div>' if d.get("badge") else "")
+            + '</div></section><section class="sec" style="padding-top:0"><div class="wrap">'
+            + (f'<figure class="ba rv"><div class="player"><video data-loop muted loop playsinline controls preload="metadata" poster="{p.a("img/" + f + "-01.jpg")}" aria-label="{e(t["beforeAfter"])}"><source src="{p.a("video/" + d["video"])}" type="video/mp4"></video></div><figcaption>{e(t["beforeAfter"])}</figcaption></figure>' if d.get("video") else "")
+            + f'<div class="gallery{" one" if len(d["alts"][lang]) == 1 else ""} rv">{gal}</div></div></section>'
             f'{contact(p)}{areas(p, "design")}')
     return p, doc(p, f'{d["name"]} · Design Gráfico · Victor H. Ferreira', body, desc=d[lang][0], current="design")
 
