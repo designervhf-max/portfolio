@@ -139,9 +139,17 @@ h1, h2, h3 { text-wrap: balance; margin: 0; }
 /* faixa de design */
 .design { border-top: 1px solid var(--line); padding-block: 48px clamp(64px, 8vw, 104px); }
 .design .head h2 { font: 500 18px var(--sans); }
-.dgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.dgrid .tile { aspect-ratio: 4 / 5; }
-@media (max-width: 760px) { .dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.carousel { position: relative; }
+.dgrid { --per: 4; --gap: 14px; display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.dgrid::-webkit-scrollbar { display: none; }
+.dgrid .tile { flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); aspect-ratio: 4 / 5; scroll-snap-align: start; }
+.car-btn { position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: rgb(10 10 10 / .85); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; transition: opacity .2s, background .2s; }
+.car-btn:hover { background: var(--gold); color: var(--bg); }
+.car-btn.prev { left: -24px; }
+.car-btn.next { right: -24px; }
+.car-btn[disabled] { opacity: 0; pointer-events: none; }
+@media (max-width: 1400px) { .car-btn.prev { left: 8px; } .car-btn.next { right: 8px; } }
+@media (max-width: 760px) { .dgrid { --per: 2; --gap: 10px; } .car-btn { width: 42px; height: 42px; } }
 
 /* sobre */
 .about { border-top: 1px solid var(--line); }

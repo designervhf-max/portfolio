@@ -62,7 +62,7 @@ T = {
   "email": "E-mail",
   "back": "Voltar ao início", "backDesign": "Voltar para Design Gráfico",
   "keep": "Continue explorando",
-  "close": "Fechar", "prev": "Imagem anterior", "next": "Próxima imagem",
+  "close": "Fechar", "prev": "Anterior", "next": "Próximo",
   "watch": "Assistir {}", "enlarge": "Ampliar {}",
   "footer": "© 2026 Victor H. Ferreira · Belo Horizonte, BR",
   "areas": {"edicao": "Edição de Vídeo", "motion": "Motion Design", "design": "Design Gráfico"},
@@ -109,7 +109,7 @@ T = {
   "email": "Email",
   "back": "Back to home", "backDesign": "Back to Graphic Design",
   "keep": "Keep exploring",
-  "close": "Close", "prev": "Previous image", "next": "Next image",
+  "close": "Close", "prev": "Previous", "next": "Next",
   "watch": "Watch {}", "enlarge": "Enlarge {}",
   "footer": "© 2026 Victor H. Ferreira · Belo Horizonte, BR",
   "areas": {"edicao": "Video Editing", "motion": "Motion Design", "design": "Graphic Design"},
@@ -358,7 +358,7 @@ def home(lang):
         f'{img(p, (d.get("file") or d["slug"]) + "-01-sm.jpg", "", pos=d["pos"])}'
         + (f'<span class="tag">{e(t["personal"])}</span>' if d["personal"] else "")
         + (f'<span class="tag new">{e(d["badge"][lang])}</span>' if d.get("badge") else "")
-        + f'<span class="cap">{e(d["name"])}</span></a>' for d in D[:4])
+        + f'<span class="cap">{e(d["name"])}</span></a>' for d in D)
     li = lambda rows: "".join(
         f'<li><span class="yr">{e(y)}</span><span><strong>{e(o)}</strong> · {e(r)}{"<small>" + e(n) + "</small>" if n else ""}</span></li>'
         for y, o, r, n in rows)
@@ -384,7 +384,7 @@ def home(lang):
 </div></section>
 <section class="design" aria-labelledby="design-t"><div class="wrap">
   <div class="head rv"><h2 id="design-t">{e(t["designAlso"])}</h2><a class="more" href="{p.link(PAGES["design"])}">{e(t["seeDesign"])} {ICON["arrow"]}</a></div>
-  <div class="dgrid rv">{design}</div>
+  <div class="carousel rv"><button class="car-btn prev" type="button" aria-label="{e(t["prev"])}">‹</button><div class="dgrid" tabindex="0" aria-label="{e(t["designAlso"])}">{design}</div><button class="car-btn next" type="button" aria-label="{e(t["next"])}">›</button></div>
 </div></section>
 <section class="about sec" id="sobre" aria-labelledby="about-t"><div class="wrap">
   <div class="cols">

@@ -76,6 +76,23 @@
     lb.addEventListener("close", () => opener && opener.focus());
   }
 
+  // Carrossel do design
+  document.querySelectorAll(".carousel").forEach((car) => {
+    const track = car.querySelector(".dgrid");
+    const prev = car.querySelector(".prev");
+    const next = car.querySelector(".next");
+    const step = () => track.clientWidth * 0.9;
+    const update = () => {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" }));
+    track.addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  });
+
   // Fechar: botão × ou clique fora
   document.querySelectorAll("dialog").forEach((dlg) => {
     dlg.querySelector("[data-close]").addEventListener("click", () => close(dlg));
